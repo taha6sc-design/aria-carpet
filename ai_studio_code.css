@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+:root[lang='fa'],
+:root[lang='ar'] {
+  --font-display: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+}
+
+:root[lang='en'] {
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #f7f4ef;
+    color: #111110;
+    font-family: var(--font-sans);
+  }
+
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  ::selection {
+    background-color: #111110;
+    color: #f7f4ef;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    outline-color: #111110;
+  }
+}
+
+.font-display-tuning:where(:lang(fa), :lang(ar)) {
+  line-height: 1.38;
+  letter-spacing: 0;
+}
+
+.font-display-tuning:where(:lang(en)) {
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}

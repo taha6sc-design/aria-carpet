@@ -1,0 +1,54 @@
+import { CRAFT_PILLAR_IDS } from '../../data/storefront';
+import { useLocale } from '../../i18n/LocaleContext';
+import { PhotographyFrame } from '../ui/PhotographyFrame';
+
+export function CraftsmanshipSection() {
+  const { t } = useLocale();
+
+  return (
+    <section
+      id="craftsmanship"
+      className="border-t border-hairline bg-cream"
+    >
+      <div className="mx-auto max-w-[1400px] px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-6">
+            <PhotographyFrame
+              label={t.craftsmanship.frameLabel}
+              sublabel={t.craftsmanship.frameSublabel}
+              aspectClassName="aspect-[4/5]"
+            />
+          </div>
+
+          <div className="text-start lg:col-span-6 lg:ps-4">
+            <p className="text-xs font-medium text-ink-subtle">
+              {t.craftsmanship.eyebrow}
+            </p>
+            <h2 className="mt-3 font-display font-display-tuning text-2xl font-normal text-obsidian sm:text-4xl lg:text-[2.65rem]">
+              {t.craftsmanship.heading}
+            </h2>
+            <p className="mt-5 max-w-xl text-sm leading-relaxed text-ink-muted sm:text-base">
+              {t.craftsmanship.intro}
+            </p>
+
+            <div className="mt-10 divide-y divide-hairline border-y border-hairline">
+              {CRAFT_PILLAR_IDS.map((id) => {
+                const pillar = t.craftsmanship.pillars[id];
+                return (
+                  <div key={id} className="py-6">
+                    <h3 className="text-sm font-semibold text-obsidian">
+                      {pillar.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                      {pillar.description}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,79 @@
+import { ArrowRight } from 'lucide-react';
+import { COLLECTION_IDS } from '../../data/storefront';
+import { useLocale } from '../../i18n/LocaleContext';
+import type { CollectionId } from '../../types/locale';
+import { PhotographyFrame } from '../ui/PhotographyFrame';
+
+interface CollectionsSectionProps {
+  onSelectCollection: (collectionId: CollectionId) => void;
+}
+
+export function CollectionsSection({ onSelectCollection }: CollectionsSectionProps) {
+  const { t } = useLocale();
+
+  return (
+    <section id="collections" className="bg-cream">
+      <div className="mx-auto max-w-[1400px] px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
+        <div className="flex flex-col justify-between gap-6 border-b border-hairline pb-10 lg:flex-row lg:items-end">
+          <div className="max-w-xl text-start">
+            <p className="text-xs font-medium text-ink-subtle">
+              {t.collections.eyebrow}
+            </p>
+            <h2 className="mt-3 font-display font-display-tuning text-2xl font-normal text-obsidian sm:text-4xl lg:text-[2.65rem]">
+              {t.collections.heading}
+            </h2>
+          </div>
+          <p className="max-w-md text-start text-sm leading-relaxed text-ink-muted">
+            {t.collections.intro}
+          </p>
+        </div>
+
+        <div className="mt-12 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-7">
+          {COLLECTION_IDS.map((id) => {
+            const item = t.collections.items[id];
+            return (
+              <article key={id} className="group flex h-full flex-col text-start">
+                <button
+                  type="button"
+                  onClick={() => onSelectCollection(id)}
+                  className="block w-full text-start focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4"
+                >
+                  <PhotographyFrame
+                    label={item.frameLabel}
+                    sublabel={t.collections.frameSublabel}
+                    aspectClassName="aspect-[4/5]"
+                    interactive
+                  />
+                </button>
+
+                <div className="mt-5 flex flex-1 flex-col">
+                  <span className="text-[11px] font-medium text-ink-subtle">
+                    {item.eyebrow}
+                  </span>
+                  <h3 className="mt-1.5 font-display font-display-tuning text-xl font-medium text-obsidian sm:text-[1.4rem]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2.5 flex-1 text-sm leading-relaxed text-ink-muted">
+                    {item.description}
+                  </p>
+
+                  <button
+                    type="button"
+                    onClick={() => onSelectCollection(id)}
+                    className="mt-5 inline-flex min-h-[44px] w-fit items-center gap-2 border-b border-hairline pb-1 text-xs font-medium text-obsidian transition-colors duration-300 group-hover:border-obsidian"
+                  >
+                    <span>{item.action}</span>
+                    <ArrowRight
+                      className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
+                      strokeWidth={1.5}
+                    />
+                  </button>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}

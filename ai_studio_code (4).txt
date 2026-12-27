@@ -1,0 +1,39 @@
+import type { Config } from 'tailwindcss';
+
+const config: Config = {
+  content: ['./index.html', './src/**/*.{ts,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        obsidian: '#111110',
+        cream: '#F7F4EF',
+        sand: '#EDE8DF',
+        hairline: '#DDD6CB',
+        ink: {
+          DEFAULT: '#111110',
+          muted: '#59534B',
+          subtle: '#6E675D',
+        },
+        light: {
+          muted: '#C8C1B6',
+        },
+      },
+      fontFamily: {
+        display: ['var(--font-display)'],
+        sans: ['var(--font-sans)'],
+        brand: ['Inter', 'sans-serif'],
+      },
+      letterSpacing: {
+        brand: '0.24em',
+        brandSub: '0.32em',
+        editorial: '0.18em',
+      },
+      transitionTimingFunction: {
+        luxury: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+  plugins: [],
+};
+
+export default config;

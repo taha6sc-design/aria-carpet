@@ -1,0 +1,542 @@
+import type { Locale, TranslationDictionary } from '../types/locale';
+
+export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
+  fa: {
+    metaTitle: 'ARIA CARPET | آریا کارپت — خانه بین‌المللی فرش ایرانی',
+    brandTagline: 'خانه بین‌المللی فرش ایرانی',
+    nav: {
+      home: 'خانه',
+      collections: 'مجموعه‌ها',
+      craftsmanship: 'هنر بافت',
+      contact: 'تماس و مشاوره',
+      openMenu: 'باز کردن منو',
+      closeMenu: 'بستن منو',
+      languageLabel: 'انتخاب زبان',
+    },
+    hero: {
+      eyebrow: 'اصالت در هر گره',
+      headline: 'میراث بافت ایرانی، بازآفرینی‌شده برای معماری معاصر',
+      subtitle:
+        'انتخابی گزیده از فرش‌های دستباف اصیل، بافت‌های ممتاز و طراحی‌های سفارشی برای فضاهای مسکونی و معماری در سراسر جهان.',
+      primaryCta: 'مشاهده مجموعه‌ها',
+      secondaryCta: 'درخواست مشاوره اختصاصی',
+      frameLabel: 'فضای اختصاصی عکاسی اصیل',
+      frameSublabel: 'رزرو‌شده برای تصویر اصلی فرش',
+    },
+    philosophy: {
+      eyebrow: 'فلسفه خانه آریا',
+      statement:
+        'ما فرش را نه صرفاً یک پوشش کف، بلکه اثر هنری زنده‌ای می‌دانیم که آرامش معماری، اصالت ریشه و ظرافت دست‌بافته‌های ماندگار را به یکدیگر پیوند می‌دهد.',
+      principles: [
+        {
+          title: 'اصالت بافت',
+          description: 'پایبندی به سنت‌های اصیل فرش‌بافی ایران در انتخاب نقش، بافت و تناسب.',
+        },
+        {
+          title: 'نگاه بین‌المللی',
+          description: 'گزینش آثار با زبان زیبایی‌شناسی سازگار با فضاهای کلاسیک و معاصر جهان.',
+        },
+        {
+          title: 'مشاوره اختصاصی',
+          description: 'همراهی دقیق در انتخاب ابعاد، بافت و پالت رنگی متناسب با هر فضا.',
+        },
+      ],
+    },
+    collections: {
+      eyebrow: 'مجموعه‌های برگزیده',
+      heading: 'چهار رویکرد به زیبایی و بافت',
+      intro:
+        'هر مجموعه در آریا کارپت با دقتی گالری‌گونه برای پاسخ به نیاز فضاهای مسکونی خاص، دکوراسیون مدرن و پروژه‌های معماری تعریف شده است.',
+      frameSublabel: 'فضای رزرو‌شده برای عکاسی اصیل',
+      items: {
+        'hand-knotted': {
+          eyebrow: '۰۱',
+          title: 'دستباف اصیل',
+          description:
+            'آثار ماندگار با گره‌های دست و هویتی تکرارناشدنی برای فضاهای کلکسیونی و اصیل.',
+          action: 'درخواست معرفی مجموعه',
+          frameLabel: 'مجموعه دستباف اصیل',
+        },
+        'machine-woven': {
+          eyebrow: '۰۲',
+          title: 'ماشینی ممتاز',
+          description:
+            'تلفیق دقت بافت نوین با اصالت نقوش ایرانی؛ مناسب برای فضاهای پرتردد و کاربری روزمره لوکس.',
+          action: 'درخواست معرفی مجموعه',
+          frameLabel: 'مجموعه ماشینی ممتاز',
+        },
+        contemporary: {
+          eyebrow: '۰۳',
+          title: 'مدرن و مینیمال',
+          description:
+            'پالت‌های آرام، بافت‌های لطیف و ترکیب‌بندی‌های معاصر برای خانه‌ها و فضاهای مینیمال.',
+          action: 'درخواست معرفی مجموعه',
+          frameLabel: 'مجموعه مدرن و مینیمال',
+        },
+        bespoke: {
+          eyebrow: '۰۴',
+          title: 'سفارش اختصاصی و پروژه‌ای',
+          description:
+            'طراحی و تأمین سفارشی در ابعاد، رنگ‌بندی و نقشه ویژه معماران و پروژه‌های خاص.',
+          action: 'درخواست مشاوره پروژه',
+          frameLabel: 'مجموعه سفارش اختصاصی',
+        },
+      },
+    },
+    craftsmanship: {
+      eyebrow: 'هنر و ساختار',
+      heading: 'زیبایی پایدار در جزئیات پنهان',
+      intro:
+        'از انتخاب الیاف اصیل و عمق رنگ‌دانه‌ها تا توازن نقش و تراکم بافت، هر اثر از منظر دوام، لمس و هماهنگی با نور فضا ارزیابی می‌شود.',
+      frameLabel: 'نمای کلوزآپ بافت و الیاف',
+      frameSublabel: 'رزرو‌شده برای تصویر اصیل از جزئیات فرش',
+      pillars: {
+        materials: {
+          title: 'الیاف و رنگرزی اصیل',
+          description: 'تمرکز بر لطافت طبیعی الیاف، تنفس بافت و پختگی رنگ‌ها در گذر زمان.',
+        },
+        architecture: {
+          title: 'معماری نقش و گره',
+          description: 'تعادل سنجیده میان غنای نقوش ایرانی و آرامش بصری مورد نیاز فضاهای امروزی.',
+        },
+        curation: {
+          title: 'تناسب با فضا و نور',
+          description: 'بررسی دقیق ابعاد، جهت تابش نور و چیدمان مبلمان پیش از پیشنهاد نهایی.',
+        },
+      },
+    },
+    concierge: {
+      eyebrow: 'خدمات خصوصی و معماری',
+      heading: 'مشاوره اختصاصی برای خریداران خصوصی و معماران',
+      description:
+        'آریا کارپت آماده همراهی با شما در انتخاب فرش برای فضاهای مسکونی، دفاتر مدیریتی و پروژه‌های طراحی داخلی است. نوع نیاز خود را انتخاب کرده و پیش‌نویس درخواست خود را آماده کنید.',
+      cta: 'تنظیم درخواست مشاوره',
+      frameLabel: 'نمای فضای معماری و چیدمان',
+      frameSublabel: 'رزرو‌شده برای تصویر پروژه',
+      audiences: {
+        private: {
+          tab: 'خریداران خصوصی',
+          title: 'همراهی شخصی برای انتخاب ماندگار',
+          description:
+            'مشاوره اختصاصی درباره ابعاد، پالت رنگی و نوع بافت بر اساس ویژگی‌های منزل و سبک زندگی شما.',
+        },
+        architect: {
+          tab: 'معماران و طراحان',
+          title: 'همکاری تخصصی در پروژه‌های داخلی',
+          description:
+            'بررسی پلان‌های معماری، تطبیق بافت با متریال فضا و پیشنهاد راهکارهای هماهنگ برای پروژه‌های مسکونی و تجاری.',
+        },
+        custom: {
+          tab: 'ابعاد و طرح سفارشی',
+          title: 'سفارش‌سازی دقیق بر اساس نقشه فضا',
+          description:
+            'ثبت مشخصات ابعادی، پالت رنگی و حال‌وهوای طراحی مورد نظر برای بررسی تخصصی با تیم خانه آریا.',
+        },
+      },
+    },
+    inquiry: {
+      eyebrow: 'درخواست خصوصی',
+      heading: 'آماده‌سازی خلاصه درخواست مشاوره',
+      intro:
+        'جزئیات اولیه درخواست خود را وارد کنید تا خلاصه‌ای منظم و قابل اشتراک‌گذاری برای ارائه به مشاوران آریا کارپت آماده شود.',
+      closeLabel: 'بستن پنل مشاوره',
+      audienceLabel: 'نوع درخواست',
+      collectionLabel: 'مجموعه مورد نظر (اختیاری)',
+      collectionNone: 'بدون محدودیت به مجموعه خاص',
+      nameLabel: 'نام و نام خانوادگی یا نام استودیو',
+      namePlaceholder: 'مثال: استودیو معماری…',
+      channelLabel: 'روش ترجیحی تماس',
+      channels: {
+        email: 'ایمیل',
+        phone: 'تلفن',
+        whatsapp: 'واتس‌اپ',
+      },
+      contactValueLabel: 'اطلاعات تماس شما',
+      contactValuePlaceholder: 'ایمیل یا شماره تماس ترجیحی',
+      notesLabel: 'توضیحات پروژه یا ابعاد تقریبی',
+      notesPlaceholder: 'ابعاد فضا، پالت رنگی مدنظر یا توضیحات تکمیلی…',
+      submitLabel: 'تهیه خلاصه درخواست',
+      errorRequired: 'لطفاً نام و اطلاعات تماس ترجیحی خود را وارد کنید.',
+      summaryTitle: 'خلاصه درخواست شما آماده است',
+      summaryBody:
+        'می‌توانید متن زیر را کپی کرده و هنگام ارتباط مستقیم با خانه آریا ارسال نمایید.',
+      copyLabel: 'کپی خلاصه درخواست',
+      copiedLabel: 'کپی شد',
+      resetLabel: 'ویرایش یا ثبت درخواست جدید',
+      summaryFields: {
+        audience: 'نوع درخواست',
+        collection: 'مجموعه',
+        name: 'درخواست‌کننده',
+        channel: 'روش تماس',
+        contact: 'اطلاعات تماس',
+        notes: 'توضیحات',
+      },
+    },
+    footer: {
+      navigationTitle: 'دسترسی سریع',
+      languageTitle: 'زبان نمایش',
+      rights: '© ARIA CARPET — تمامی حقوق محفوظ است.',
+    },
+  },
+
+  en: {
+    metaTitle: 'ARIA CARPET — International Persian Carpet House',
+    brandTagline: 'International Persian Carpet House',
+    nav: {
+      home: 'Home',
+      collections: 'Collections',
+      craftsmanship: 'Craftsmanship',
+      contact: 'Contact',
+      openMenu: 'Open navigation menu',
+      closeMenu: 'Close navigation menu',
+      languageLabel: 'Select language',
+    },
+    hero: {
+      eyebrow: 'Heritage in Every Knot',
+      headline: 'Persian Weaving Heritage, Curated for Contemporary Architecture',
+      subtitle:
+        'A quiet, gallery-led house presenting authentic hand-knotted Persian carpets, fine woven editions, and bespoke commissions for residences and architectural spaces worldwide.',
+      primaryCta: 'Explore Collections',
+      secondaryCta: 'Private Consultation',
+      frameLabel: 'Reserved for Authentic Carpet Photography',
+      frameSublabel: 'Primary editorial frame',
+    },
+    philosophy: {
+      eyebrow: 'House Philosophy',
+      statement:
+        'A carpet is never merely a surface beneath the feet; it is an architectural anchor uniting quiet proportion, enduring craft, and centuries of Persian visual poetry.',
+      principles: [
+        {
+          title: 'Heritage Weaving',
+          description:
+            'Guided by time-honored Persian textile traditions in motif balance, structure, and proportion.',
+        },
+        {
+          title: 'Global Curation',
+          description:
+            'Selected to converse effortlessly with both classic interiors and restrained contemporary architecture.',
+        },
+        {
+          title: 'Personal Guidance',
+          description:
+            'Thoughtful consultation covering scale, texture, and palette tailored to every room.',
+        },
+      ],
+    },
+    collections: {
+      eyebrow: 'Curated Collections',
+      heading: 'Four Approaches to Form & Texture',
+      intro:
+        'Each category within Aria Carpet is structured with editorial clarity to serve private residences, serene minimalist interiors, and bespoke architectural briefs.',
+      frameSublabel: 'Reserved for authentic carpet photography',
+      items: {
+        'hand-knotted': {
+          eyebrow: '01',
+          title: 'Hand-Knotted Heritage',
+          description:
+            'Enduring works defined by hand-tied structure and singular character for heirloom and collector interiors.',
+          action: 'Inquire on Collection',
+          frameLabel: 'Hand-Knotted Heritage',
+        },
+        'machine-woven': {
+          eyebrow: '02',
+          title: 'Fine Machine-Woven',
+          description:
+            'Precision contemporary weaving paired with classical Persian drawing for refined, high-living spaces.',
+          action: 'Inquire on Collection',
+          frameLabel: 'Fine Machine-Woven',
+        },
+        contemporary: {
+          eyebrow: '03',
+          title: 'Contemporary & Minimal',
+          description:
+            'Hushed tonal palettes, tactile surfaces, and restrained compositions shaped for modern architecture.',
+          action: 'Inquire on Collection',
+          frameLabel: 'Contemporary & Minimal',
+        },
+        bespoke: {
+          eyebrow: '04',
+          title: 'Bespoke & Trade',
+          description:
+            'Custom dimensions, colorways, and architectural commissions tailored for designers, studios, and projects.',
+          action: 'Discuss a Commission',
+          frameLabel: 'Bespoke & Trade',
+        },
+      },
+    },
+    craftsmanship: {
+      eyebrow: 'Craft & Structure',
+      heading: 'Lasting Quietness in Every Detail',
+      intro:
+        'From natural fiber integrity and dye depth to balanced knot architecture, every piece is considered for tactility, longevity, and how it absorbs light across the day.',
+      frameLabel: 'Reserved for Authentic Detail Photography',
+      frameSublabel: 'Macro weave & material study frame',
+      pillars: {
+        materials: {
+          title: 'Fibers & Natural Dyes',
+          description:
+            'Respecting supple natural pile, breathability, and tonal depth that deepens gracefully with time.',
+        },
+        architecture: {
+          title: 'Knot & Pattern Balance',
+          description:
+            'A disciplined equilibrium between classical Persian ornament and the visual calm modern rooms require.',
+        },
+        curation: {
+          title: 'Spatial Proportion',
+          description:
+            'Assessing architectural scale, natural light, and furnishings before guiding a final selection.',
+        },
+      },
+    },
+    concierge: {
+      eyebrow: 'Concierge & Trade',
+      heading: 'Private Advisory for Collectors & Architects',
+      description:
+        'Aria Carpet partners with private homeowners, interior architects, and project studios on carpet selection and bespoke commissions. Choose your focus below to compose an inquiry brief.',
+      cta: 'Compose Inquiry Brief',
+      frameLabel: 'Reserved for Architectural Interior Photography',
+      frameSublabel: 'Spatial installation frame',
+      audiences: {
+        private: {
+          tab: 'Private Buyers',
+          title: 'Tailored Selection for the Residence',
+          description:
+            'One-on-one guidance on scale, weave character, and tonal harmony suited to your living space.',
+        },
+        architect: {
+          tab: 'Architects & Designers',
+          title: 'Dedicated Project Collaboration',
+          description:
+            'Support across floor plans, material boards, and coordinated sourcing for residential or hospitality projects.',
+        },
+        custom: {
+          tab: 'Custom Dimensions',
+          title: 'Commissioned to Architectural Specification',
+          description:
+            'Outline required dimensions, palette direction, and spatial notes to initiate a bespoke brief.',
+        },
+      },
+    },
+    inquiry: {
+      eyebrow: 'Private Inquiry',
+      heading: 'Prepare Your Consultation Brief',
+      intro:
+        'Enter your initial requirements below to generate a structured summary ready to share directly with the Aria Carpet advisory team.',
+      closeLabel: 'Close inquiry panel',
+      audienceLabel: 'Inquiry Type',
+      collectionLabel: 'Collection Focus (Optional)',
+      collectionNone: 'Open to guidance across collections',
+      nameLabel: 'Full Name or Studio',
+      namePlaceholder: 'e.g., Architectural Studio…',
+      channelLabel: 'Preferred Contact Method',
+      channels: {
+        email: 'Email',
+        phone: 'Phone',
+        whatsapp: 'WhatsApp',
+      },
+      contactValueLabel: 'Your Contact Detail',
+      contactValuePlaceholder: 'Preferred email or phone number',
+      notesLabel: 'Project Notes or Approximate Dimensions',
+      notesPlaceholder: 'Room dimensions, palette direction, or architectural context…',
+      submitLabel: 'Prepare Brief Summary',
+      errorRequired: 'Please enter your name and preferred contact detail.',
+      summaryTitle: 'Your inquiry brief is ready',
+      summaryBody:
+        'Copy the structured summary below to share when connecting directly with Aria Carpet.',
+      copyLabel: 'Copy Summary',
+      copiedLabel: 'Copied',
+      resetLabel: 'Edit or Prepare Another',
+      summaryFields: {
+        audience: 'Type',
+        collection: 'Collection',
+        name: 'Client / Studio',
+        channel: 'Preferred Channel',
+        contact: 'Contact Detail',
+        notes: 'Notes',
+      },
+    },
+    footer: {
+      navigationTitle: 'Navigation',
+      languageTitle: 'Language',
+      rights: '© ARIA CARPET. All rights reserved.',
+    },
+  },
+
+  ar: {
+    metaTitle: 'ARIA CARPET | دار آريا للسجاد الإيراني',
+    brandTagline: 'دار السجاد الإيراني العالمية',
+    nav: {
+      home: 'الرئيسية',
+      collections: 'المجموعات',
+      craftsmanship: 'حرفية النسج',
+      contact: 'التواصل والاستشارة',
+      openMenu: 'فتح القائمة',
+      closeMenu: 'إغلاق القائمة',
+      languageLabel: 'اختيار اللغة',
+    },
+    hero: {
+      eyebrow: 'أصالة في كل عقدة',
+      headline: 'إرث النسج الإيراني برؤية معمارية معاصرة',
+      subtitle:
+        'مختارات رفيعة من السجاد اليدوي الأصيل، والمنسوجات الآلية الفاخرة، والتصاميم الخاصة للمنازل والمساحات المعمارية حول العالم.',
+      primaryCta: 'استكشاف المجموعات',
+      secondaryCta: 'طلب استشارة خاصة',
+      frameLabel: 'مساحة مخصصة لتصوير السجاد الأصيل',
+      frameSublabel: 'الإطار التحريري الرئيسي',
+    },
+    philosophy: {
+      eyebrow: 'فلسفة دار آريا',
+      statement:
+        'لا ننظر إلى السجاد بوصفه مجرد غطاء للأرضية، بل كعنصر معماري حي يجمع بين هدوء النِّسب، وإتقان الحرفة، وعراقة الجمال الإيراني.',
+      principles: [
+        {
+          title: 'أصالة النسج',
+          description: 'استناد إلى تقاليد النسج الإيرانية العريقة في توازن النقوش وبنية النسيج.',
+        },
+        {
+          title: 'رؤية عالمية',
+          description: 'انتقاء قطع تتناغم بسلاسة مع العمارة المعاصرة والتصاميم الداخلية الكلاسيكية.',
+        },
+        {
+          title: 'إرشاد شخصي',
+          description: 'استشارة دقيقة في اختيار المقاس، والملمس، ولوحة الألوان الملائمة لكل مساحة.',
+        },
+      ],
+    },
+    collections: {
+      eyebrow: 'المجموعات المختارة',
+      heading: 'أربع مقاربات للجمال والنسيج',
+      intro:
+        'صيغت كل فئة في دار آريا بوضوح تحريري لتلبية احتياجات المساكن الراقية، والمساحات البسيطة المعاصرة، والمشاريع المعمارية الخاصة.',
+      frameSublabel: 'مساحة مخصصة لتصوير السجاد الأصيل',
+      items: {
+        'hand-knotted': {
+          eyebrow: '01',
+          title: 'اليدوي التراثي',
+          description:
+            'قطع خالدة بعقدها اليدوية وهويتها المتفردة للمساحات التراثية ومقتني القطع النادرة.',
+          action: 'الاستفسار عن المجموعة',
+          frameLabel: 'اليدوي التراثي',
+        },
+        'machine-woven': {
+          eyebrow: '02',
+          title: 'المنسوج الآلي الفاخر',
+          description:
+            'تلاقي دقة النسج الحديث مع الرسوم الإيرانية الكلاسيكية لمساحات المعيشة الراقية.',
+          action: 'الاستفسار عن المجموعة',
+          frameLabel: 'المنسوج الآلي الفاخر',
+        },
+        contemporary: {
+          eyebrow: '03',
+          title: 'معاصر وبسيط',
+          description:
+            'ألوان هادئة، وملمس ناعم، وتكوينات متزنة صُممت للعمارة والمساحات المعاصرة.',
+          action: 'الاستفسار عن المجموعة',
+          frameLabel: 'معاصر وبسيط',
+        },
+        bespoke: {
+          eyebrow: '04',
+          title: 'التفصيل الخاص والمشاريع',
+          description:
+            'مقاسات وألوان وتصاميم مخصصة للمعماريين، ومصممي الديكور، والمشاريع المتميزة.',
+          action: 'مناقشة مشروع خاص',
+          frameLabel: 'التفصيل الخاص والمشاريع',
+        },
+      },
+    },
+    craftsmanship: {
+      eyebrow: 'الحرفة والبنية',
+      heading: 'جمال راسخ في أدق التفاصيل',
+      intro:
+        'من نقاء الألياف وعمق الصباغة إلى توازن العقد وتناسق النقش، تُقيَّم كل قطعة من حيث المتانة، والملمس، وتفاعلها مع الضوء الطبيعي.',
+      frameLabel: 'مساحة مخصصة لتصوير تفاصيل النسيج',
+      frameSublabel: 'إطار دراسة العقد والألياف',
+      pillars: {
+        materials: {
+          title: 'الألياف والأصباغ الأصيلة',
+          description: 'عناية فائقة بالنعومة الطبيعية، وتنفس النسيج، وعمق اللون مع مرور الزمن.',
+        },
+        architecture: {
+          title: 'توازن النقش والعقدة',
+          description: 'اتزان مدروس بين ثراء الزخارف الإيرانية والهدوء البصري للمساحات الحديثة.',
+        },
+        curation: {
+          title: 'التناسب المعماري',
+          description: 'دراسة أبعاد الغرفة، واتجاه الإضاءة، وتوزيع الأثاث قبل تقديم التوصية النهائية.',
+        },
+      },
+    },
+    concierge: {
+      eyebrow: 'الاستشارات الخاصة والمشاريع',
+      heading: 'مرافقة متخصصة للمقتنين والمعماريين',
+      description:
+        'ترحب دار آريا بالتعاون مع أصحاب المساكن الخاصة، والمعماريين، واستوديوهات التصميم الداخلي. اختر نوع طلبك لإعداد ملخص استشارتك.',
+      cta: 'إعداد ملخص الاستشارة',
+      frameLabel: 'مساحة مخصصة لتصوير المساحات المعمارية',
+      frameSublabel: 'إطار عرض المشروع',
+      audiences: {
+        private: {
+          tab: 'المشترون الأفراد',
+          title: 'اختيار شخصي يليق بمسكنك',
+          description: 'إرشاد فردي في المقاس، وطبيعة النسيج، وتناغم الألوان بما يناسب أجواء منزلك.',
+        },
+        architect: {
+          tab: 'المعماريون والمصممون',
+          title: 'تعاون متخصص للمشاريع الداخلية',
+          description:
+            'دعم في قراءة المخططات، وتنسيق الخامات، واقتراح الحلول المتكاملة للمشاريع السكنية والفندقية.',
+        },
+        custom: {
+          tab: 'المقاسات الخاصة',
+          title: 'تنفيذ مخصص وفق مواصفات المشروع',
+          description:
+            'تحديد الأبعاد المطلوبة، ولوحة الألوان، وملاحظات المساحة تمهيداً لدراستها بعناية.',
+        },
+      },
+    },
+    inquiry: {
+      eyebrow: 'استفسار خاص',
+      heading: 'إعداد ملخص طلب الاستشارة',
+      intro:
+        'أدخل تفاصيلك الأساسية لإعداد ملخص منظم يسهل مشاركته عند التواصل المباشر مع مستشاري دار آريا.',
+      closeLabel: 'إغلاق لوحة الاستشارة',
+      audienceLabel: 'نوع الطلب',
+      collectionLabel: 'المجموعة المختارة (اختياري)',
+      collectionNone: 'مفتوح للتوجيه عبر جميع المجموعات',
+      nameLabel: 'الاسم الكامل أو اسم الاستوديو',
+      namePlaceholder: 'مثال: استوديو العمارة…',
+      channelLabel: 'وسيلة التواصل المفضلة',
+      channels: {
+        email: 'البريد الإلكتروني',
+        phone: 'الهاتف',
+        whatsapp: 'واتساب',
+      },
+      contactValueLabel: 'بيانات التواصل',
+      contactValuePlaceholder: 'البريد الإلكتروني أو رقم الهاتف المفضل',
+      notesLabel: 'تفاصيل المشروع أو الأبعاد التقريبية',
+      notesPlaceholder: 'أبعاد المساحة، لوحة الألوان، أو أي تفاصيل معمارية…',
+      submitLabel: 'إعداد ملخص الطلب',
+      errorRequired: 'يرجى إدخال الاسم وبيانات التواصل المفضلة.',
+      summaryTitle: 'ملخص طلبك جاهز',
+      summaryBody:
+        'يمكنك نسخ الملخص المنظم أدناه ومشاركته عند التواصل المباشر مع دار آريا.',
+      copyLabel: 'نسخ الملخص',
+      copiedLabel: 'تم النسخ',
+      resetLabel: 'تعديل أو إعداد طلب جديد',
+      summaryFields: {
+        audience: 'نوع الطلب',
+        collection: 'المجموعة',
+        name: 'العميل / الاستوديو',
+        channel: 'وسيلة التواصل',
+        contact: 'بيانات التواصل',
+        notes: 'التفاصيل',
+      },
+    },
+    footer: {
+      navigationTitle: 'التنقل',
+      languageTitle: 'اللغة',
+      rights: '© ARIA CARPET — جميع الحقوق محفوظة.',
+    },
+  },
+};

@@ -1,0 +1,44 @@
+interface PhotographyFrameProps {
+  label: string;
+  sublabel?: string;
+  aspectClassName: string;
+  interactive?: boolean;
+  className?: string;
+}
+
+/**
+ * Clean editorial slot reserved exclusively for authentic carpet photography.
+ * Uses Sand (#EDE8DF) surfaces and hairline borders (#DDD6CB) without wireframe clutter.
+ */
+export function PhotographyFrame({
+  label,
+  sublabel,
+  aspectClassName,
+  interactive = false,
+  className = '',
+}: PhotographyFrameProps) {
+  return (
+    <div
+      role="img"
+      aria-label={sublabel ? `${label} — ${sublabel}` : label}
+      className={`relative w-full overflow-hidden border border-hairline bg-sand ${aspectClassName} ${
+        interactive
+          ? 'transition-colors duration-500 ease-luxury group-hover:border-obsidian/45 group-hover:bg-[#E7E1D6]'
+          : ''
+      } ${className}`}
+    >
+      <div className="absolute inset-4 border border-hairline/70 transition-colors duration-500 ease-luxury sm:inset-5" />
+      <div className="absolute inset-0 flex flex-col items-center justify-center px-8 text-center">
+        <span className="h-px w-8 bg-obsidian/25" aria-hidden="true" />
+        <p className="mt-4 font-display font-display-tuning text-base text-obsidian/80 sm:text-lg">
+          {label}
+        </p>
+        {sublabel ? (
+          <p className="mt-2 text-xs tracking-wide text-ink-subtle">
+            {sublabel}
+          </p>
+        ) : null}
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,56 @@
+import { ArrowRight } from 'lucide-react';
+import { useLocale } from '../../i18n/LocaleContext';
+import { PhotographyFrame } from '../ui/PhotographyFrame';
+
+interface HeroSectionProps {
+  onOpenInquiry: () => void;
+}
+
+export function HeroSection({ onOpenInquiry }: HeroSectionProps) {
+  const { t } = useLocale();
+
+  return (
+    <section id="home" className="bg-cream">
+      <div className="mx-auto max-w-[1400px] px-5 pb-16 pt-14 sm:px-8 sm:pb-24 sm:pt-20 lg:px-12 lg:pb-28 lg:pt-24">
+        {/* Editorial Copy Header */}
+        <div className="mx-auto max-w-4xl text-center">
+          <p className="text-xs font-medium text-ink-subtle sm:text-[13px]">
+            {t.hero.eyebrow}
+          </p>
+          <h1 className="mt-5 font-display font-display-tuning text-[2rem] font-normal text-obsidian sm:text-5xl lg:text-[3.75rem]">
+            {t.hero.headline}
+          </h1>
+          <p className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-base">
+            {t.hero.subtitle}
+          </p>
+
+          <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+            <a
+              href="#collections"
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 bg-obsidian px-8 text-sm font-medium text-cream transition-colors duration-300 hover:bg-obsidian/88 sm:w-auto"
+            >
+              <span>{t.hero.primaryCta}</span>
+              <ArrowRight className="h-4 w-4 rtl:rotate-180" strokeWidth={1.5} />
+            </a>
+            <button
+              type="button"
+              onClick={onOpenInquiry}
+              className="inline-flex min-h-[48px] w-full items-center justify-center border border-obsidian px-8 text-sm font-medium text-obsidian transition-colors duration-300 hover:bg-obsidian hover:text-cream sm:w-auto"
+            >
+              {t.hero.secondaryCta}
+            </button>
+          </div>
+        </div>
+
+        {/* Dedicated Large Photography Frame */}
+        <div className="mt-12 sm:mt-16 lg:mt-20">
+          <PhotographyFrame
+            label={t.hero.frameLabel}
+            sublabel={t.hero.frameSublabel}
+            aspectClassName="aspect-[4/5] md:aspect-[16/9]"
+          />
+        </div>
+      </div>
+    </section>
+  );
+}

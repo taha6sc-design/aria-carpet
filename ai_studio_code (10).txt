@@ -1,0 +1,61 @@
+interface AriaLogoProps {
+  variant?: 'horizontal' | 'stacked';
+  className?: string;
+}
+
+/**
+ * Faithful geometric vector rendition of the ARIA CARPET architectural arch & "A" emblem.
+ * Kept internally LTR so Latin wordmark tracking and glyph alignment stay locked in RTL modes.
+ */
+export function AriaLogo({ variant = 'horizontal', className = '' }: AriaLogoProps) {
+  const mark = (
+    <svg
+      viewBox="0 0 100 92"
+      aria-hidden="true"
+      className={variant === 'horizontal' ? 'h-9 w-9 shrink-0' : 'h-16 w-16 shrink-0'}
+      fill="currentColor"
+    >
+      {/* Outer architectural arch */}
+      <path d="M 14 42 A 36 36 0 1 1 86 42 C 86 57 82 67.5 75 73 L 75 42 A 25 25 0 0 0 25 42 L 25 73 C 18 67.5 14 57 14 42 Z" />
+      {/* Inner arch "A" monogram with central eye & lower split */}
+      <path
+        fillRule="evenodd"
+        d="M 33.5 44 A 16.5 16.5 0 1 1 66.5 44 L 66.5 66 C 66.5 76 61.5 83.2 53.4 86 L 53.4 58.5 L 46.6 58.5 L 46.6 86 C 38.5 83.2 33.5 76 33.5 66 Z M 43.5 44 A 6.5 6.5 0 1 1 56.5 44 L 56.5 49.5 L 43.5 49.5 Z"
+      />
+    </svg>
+  );
+
+  if (variant === 'stacked') {
+    return (
+      <div
+        dir="ltr"
+        className={`inline-flex flex-col items-center text-white select-none ${className}`}
+      >
+        {mark}
+        <span className="mt-3 font-brand text-xl font-medium tracking-brand leading-none">
+          ARIA
+        </span>
+        <span className="mt-1.5 font-brand text-[10px] font-normal tracking-brandSub leading-none text-white/85">
+          CARPET
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      dir="ltr"
+      className={`inline-flex items-center gap-3 text-white select-none ${className}`}
+    >
+      {mark}
+      <div className="flex flex-col items-start">
+        <span className="font-brand text-[17px] font-medium tracking-brand leading-none">
+          ARIA
+        </span>
+        <span className="mt-1 font-brand text-[9px] font-normal tracking-brandSub leading-none text-white/80">
+          CARPET
+        </span>
+      </div>
+    </div>
+  );
+}

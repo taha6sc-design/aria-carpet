@@ -1,0 +1,33 @@
+aria-carpet/
+├── index.html
+├── package.json
+├── postcss.config.js
+├── tailwind.config.ts
+├── tsconfig.json
+└── src/
+    ├── main.tsx
+    ├── index.css
+    ├── App.tsx
+    ├── types/
+    │   └── locale.ts               # Strict locale, direction & storefront types
+    ├── i18n/
+    │   ├── translations.ts         # Elevated FA / EN / AR dictionaries
+    │   └── LocaleContext.tsx       # Syncs <html lang="" dir=""> & persists choice
+    ├── data/
+    │   └── storefront.ts           # Structural category, craft & nav keys only
+    └── components/
+        ├── brand/
+        │   └── AriaLogo.tsx        # Faithful geometric SVG emblem + wordmark
+        ├── ui/
+        │   └── PhotographyFrame.tsx# Reserved editorial image frame (#EDE8DF)
+        ├── layout/
+        │   ├── Header.tsx          # Sticky Obsidian Black navigation & switcher
+        │   ├── MobileDrawer.tsx    # Touch-friendly (>=44px) directional drawer
+        │   └── Footer.tsx          # Minimal dark footer with switcher
+        └── sections/
+            ├── HeroSection.tsx
+            ├── PhilosophyStrip.tsx
+            ├── CollectionsSection.tsx
+            ├── CraftsmanshipSection.tsx
+            ├── ConciergeSection.tsx
+            └── InquiryDrawer.tsx   # Client-side consultation brief + copy action

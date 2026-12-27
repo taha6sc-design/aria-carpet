@@ -1,0 +1,124 @@
+export type Locale = 'fa' | 'en' | 'ar';
+export type Direction = 'rtl' | 'ltr';
+
+export type NavSectionId = 'home' | 'collections' | 'craftsmanship' | 'contact';
+
+export type CollectionId =
+  | 'hand-knotted'
+  | 'machine-woven'
+  | 'contemporary'
+  | 'bespoke';
+
+export type CraftPillarId = 'materials' | 'architecture' | 'curation';
+
+export type InquiryAudience = 'private' | 'architect' | 'custom';
+
+export type ContactChannel = 'email' | 'phone' | 'whatsapp';
+
+export interface CollectionCopy {
+  eyebrow: string;
+  title: string;
+  description: string;
+  action: string;
+  frameLabel: string;
+}
+
+export interface PillarCopy {
+  title: string;
+  description: string;
+}
+
+export interface AudienceCopy {
+  tab: string;
+  title: string;
+  description: string;
+}
+
+export interface TranslationDictionary {
+  metaTitle: string;
+  brandTagline: string;
+  nav: {
+    home: string;
+    collections: string;
+    craftsmanship: string;
+    contact: string;
+    openMenu: string;
+    closeMenu: string;
+    languageLabel: string;
+  };
+  hero: {
+    eyebrow: string;
+    headline: string;
+    subtitle: string;
+    primaryCta: string;
+    secondaryCta: string;
+    frameLabel: string;
+    frameSublabel: string;
+  };
+  philosophy: {
+    eyebrow: string;
+    statement: string;
+    principles: PillarCopy[];
+  };
+  collections: {
+    eyebrow: string;
+    heading: string;
+    intro: string;
+    frameSublabel: string;
+    items: Record<CollectionId, CollectionCopy>;
+  };
+  craftsmanship: {
+    eyebrow: string;
+    heading: string;
+    intro: string;
+    frameLabel: string;
+    frameSublabel: string;
+    pillars: Record<CraftPillarId, PillarCopy>;
+  };
+  concierge: {
+    eyebrow: string;
+    heading: string;
+    description: string;
+    cta: string;
+    frameLabel: string;
+    frameSublabel: string;
+    audiences: Record<InquiryAudience, AudienceCopy>;
+  };
+  inquiry: {
+    eyebrow: string;
+    heading: string;
+    intro: string;
+    closeLabel: string;
+    audienceLabel: string;
+    collectionLabel: string;
+    collectionNone: string;
+    nameLabel: string;
+    namePlaceholder: string;
+    channelLabel: string;
+    channels: Record<ContactChannel, string>;
+    contactValueLabel: string;
+    contactValuePlaceholder: string;
+    notesLabel: string;
+    notesPlaceholder: string;
+    submitLabel: string;
+    errorRequired: string;
+    summaryTitle: string;
+    summaryBody: string;
+    copyLabel: string;
+    copiedLabel: string;
+    resetLabel: string;
+    summaryFields: {
+      audience: string;
+      collection: string;
+      name: string;
+      channel: string;
+      contact: string;
+      notes: string;
+    };
+  };
+  footer: {
+    navigationTitle: string;
+    languageTitle: string;
+    rights: string;
+  };
+}

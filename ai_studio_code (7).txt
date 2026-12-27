@@ -1,0 +1,46 @@
+import type {
+  CollectionId,
+  ContactChannel,
+  CraftPillarId,
+  InquiryAudience,
+  Locale,
+  NavSectionId,
+} from '../types/locale';
+
+export const LOCALE_OPTIONS: ReadonlyArray<{ code: Locale; label: string; nativeName: string }> = [
+  { code: 'fa', label: 'FA', nativeName: 'فارسی' },
+  { code: 'en', label: 'EN', nativeName: 'English' },
+  { code: 'ar', label: 'AR', nativeName: 'العربية' },
+];
+
+export const NAV_ITEMS: ReadonlyArray<{ id: NavSectionId; href: string }> = [
+  { id: 'home', href: '#home' },
+  { id: 'collections', href: '#collections' },
+  { id: 'craftsmanship', href: '#craftsmanship' },
+  { id: 'contact', href: '#contact' },
+];
+
+export const COLLECTION_IDS: ReadonlyArray<CollectionId> = [
+  'hand-knotted',
+  'machine-woven',
+  'contemporary',
+  'bespoke',
+];
+
+export const CRAFT_PILLAR_IDS: ReadonlyArray<CraftPillarId> = [
+  'materials',
+  'architecture',
+  'curation',
+];
+
+export const AUDIENCE_IDS: ReadonlyArray<InquiryAudience> = [
+  'private',
+  'architect',
+  'custom',
+];
+
+export const CONTACT_CHANNELS: ReadonlyArray<ContactChannel> = [
+  'email',
+  'phone',
+  'whatsapp',
+];

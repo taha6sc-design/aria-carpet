@@ -1,0 +1,121 @@
+import { useEffect } from 'react';
+import { X } from 'lucide-react';
+import { LOCALE_OPTIONS, NAV_ITEMS } from '../../data/storefront';
+import { useLocale } from '../../i18n/LocaleContext';
+import { AriaLogo } from '../brand/AriaLogo';
+
+interface MobileDrawerProps {
+  open: boolean;
+  onClose: () => void;
+}
+
+export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
+  const { locale, dir, setLocale, t } = useLocale();
+
+  useEffect(() => {
+    if (!open) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        onClose();
+      }
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [open, onClose]);
+
+  const closedTransform = dir === 'rtl' ? '-translate-x-full' : 'translate-x-full';
+
+  return (
+    <div
+      className={`fixed inset-0 z-50 lg:hidden ${
+        open ? 'pointer-events-auto' : 'pointer-events-none'
+      }`}
+      aria-hidden={!open}
+    >
+      {/* Backdrop */}
+      <div
+        onClick={onClose}
+        className={`absolute inset-0 bg-obsidian/60 backdrop-blur-[2px] transition-opacity duration-300 ${
+          open ? 'opacity-100' : 'opacity-0'
+        }`}
+      />
+
+      {/* Panel anchored to the active reading end edge */}
+      <aside
+        role="dialog"
+        aria-modal="true"
+        aria-label={t.nav.openMenu}
+        className={`absolute inset-y-0 end-0 flex w-full max-w-[340px] flex-col bg-obsidian text-white shadow-2xl transition-transform duration-500 ease-luxury ${
+          open ? 'translate-x-0' : closedTransform
+        }`}
+      >
+        <div className="flex h-20 items-center justify-between border-b border-white/10 px-6">
+          <AriaLogo variant="horizontal" />
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={t.nav.closeMenu}
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-white/15 text-white transition-colors hover:bg-white/10"
+          >
+            <X className="h-5 w-5" strokeWidth={1.5} />
+          </button>
+        </div>
+
+        <nav
+          aria-label="Mobile"
+          className="flex flex-1 flex-col justify-between overflow-y-auto px-6 py-8"
+        >
+          <div className="flex flex-col divide-y divide-white/10 border-y border-white/10">
+            {NAV_ITEMS.map((item) => (
+              <a
+                key={item.id}
+                href={item.href}
+                onClick={onClose}
+                className="flex min-h-[52px] items-center text-start text-base font-normal text-white/90 transition-colors hover:text-white"
+              >
+                {t.nav[item.id]}
+              </a>
+            ))}
+          </div>
+
+          <div className="mt-10">
+            <p className="mb-3 text-start text-xs text-light-muted">
+              {t.nav.languageLabel}
+            </p>
+            <div className="grid grid-cols-3 border border-white/15">
+              {LOCALE_OPTIONS.map((option) => {
+                const active = locale === option.code;
+                return (
+                  <button
+                    key={option.code}
+                    type="button"
+                    onClick={() => setLocale(option.code)}
+                    aria-pressed={active}
+                    className={`min-h-[44px] px-2 text-center text-xs font-medium transition-colors ${
+                      active
+                        ? 'bg-white text-obsidian'
+                        : 'text-white/75 hover:bg-white/10 hover:text-white'
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="mt-6 text-start text-xs text-light-muted/80">
+              {t.brandTagline}
+            </p>
+          </div>
+        </nav>
+      </aside>
+    </div>
+  );
+}

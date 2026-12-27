@@ -1,0 +1,93 @@
+import { useState } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { AUDIENCE_IDS } from '../../data/storefront';
+import { useLocale } from '../../i18n/LocaleContext';
+import type { InquiryAudience } from '../../types/locale';
+import { PhotographyFrame } from '../ui/PhotographyFrame';
+
+interface ConciergeSectionProps {
+  onOpenInquiry: (audience: InquiryAudience) => void;
+}
+
+export function ConciergeSection({ onOpenInquiry }: ConciergeSectionProps) {
+  const { t } = useLocale();
+  const [activeAudience, setActiveAudience] = useState<InquiryAudience>('private');
+
+  const current = t.concierge.audiences[activeAudience];
+
+  return (
+    <section
+      id="contact"
+      className="border-t border-hairline bg-sand/45"
+    >
+      <div className="mx-auto max-w-[1400px] px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="text-start lg:col-span-6 lg:pe-4">
+            <p className="text-xs font-medium text-ink-subtle">
+              {t.concierge.eyebrow}
+            </p>
+            <h2 className="mt-3 font-display font-display-tuning text-2xl font-normal text-obsidian sm:text-4xl lg:text-[2.65rem]">
+              {t.concierge.heading}
+            </h2>
+            <p className="mt-5 max-w-xl text-sm leading-relaxed text-ink-muted sm:text-base">
+              {t.concierge.description}
+            </p>
+
+            {/* Audience Selector Tabs */}
+            <div
+              role="tablist"
+              aria-label={t.concierge.eyebrow}
+              className="mt-9 flex flex-wrap gap-2"
+            >
+              {AUDIENCE_IDS.map((id) => {
+                const selected = activeAudience === id;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    onClick={() => setActiveAudience(id)}
+                    className={`min-h-[44px] border px-4 text-xs font-medium transition-colors duration-200 sm:text-sm ${
+                      selected
+                        ? 'border-obsidian bg-obsidian text-cream'
+                        : 'border-hairline bg-cream text-obsidian hover:border-obsidian/50'
+                    }`}
+                  >
+                    {t.concierge.audiences[id].tab}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="mt-6 border border-hairline bg-cream p-6">
+              <h3 className="text-sm font-semibold text-obsidian">
+                {current.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                {current.description}
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => onOpenInquiry(activeAudience)}
+              className="mt-8 inline-flex min-h-[48px] items-center justify-center gap-2.5 bg-obsidian px-8 text-sm font-medium text-cream transition-colors duration-300 hover:bg-obsidian/88"
+            >
+              <span>{t.concierge.cta}</span>
+              <ArrowRight className="h-4 w-4 rtl:rotate-180" strokeWidth={1.5} />
+            </button>
+          </div>
+
+          <div className="lg:col-span-6">
+            <PhotographyFrame
+              label={t.concierge.frameLabel}
+              sublabel={t.concierge.frameSublabel}
+              aspectClassName="aspect-[4/3]"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

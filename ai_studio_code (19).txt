@@ -1,0 +1,358 @@
+import { useEffect, useState, type FormEvent } from 'react';
+import { Check, Copy, X } from 'lucide-react';
+import {
+  AUDIENCE_IDS,
+  COLLECTION_IDS,
+  CONTACT_CHANNELS,
+} from '../../data/storefront';
+import { useLocale } from '../../i18n/LocaleContext';
+import type {
+  CollectionId,
+  ContactChannel,
+  InquiryAudience,
+} from '../../types/locale';
+
+interface InquiryDrawerProps {
+  open: boolean;
+  initialAudience: InquiryAudience;
+  initialCollection: CollectionId | '';
+  onClose: () => void;
+}
+
+export function InquiryDrawer({
+  open,
+  initialAudience,
+  initialCollection,
+  onClose,
+}: InquiryDrawerProps) {
+  const { dir, t } = useLocale();
+
+  const [audience, setAudience] = useState<InquiryAudience>(initialAudience);
+  const [collection, setCollection] = useState<CollectionId | ''>(initialCollection);
+  const [name, setName] = useState('');
+  const [channel, setChannel] = useState<ContactChannel>('email');
+  const [contactValue, setContactValue] = useState('');
+  const [notes, setNotes] = useState('');
+  const [error, setError] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (open) {
+      setAudience(initialAudience);
+      setCollection(initialCollection);
+      setError('');
+      setSubmitted(false);
+      setCopied(false);
+    }
+  }, [open, initialAudience, initialCollection]);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        onClose();
+      }
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [open, onClose]);
+
+  const buildSummaryText = () => {
+    const lines = [
+      'ARIA CARPET',
+      `${t.inquiry.summaryFields.audience}: ${t.concierge.audiences[audience].tab}`,
+      `${t.inquiry.summaryFields.collection}: ${
+        collection ? t.collections.items[collection].title : t.inquiry.collectionNone
+      }`,
+      `${t.inquiry.summaryFields.name}: ${name.trim()}`,
+      `${t.inquiry.summaryFields.channel}: ${t.inquiry.channels[channel]}`,
+      `${t.inquiry.summaryFields.contact}: ${contactValue.trim()}`,
+    ];
+
+    if (notes.trim()) {
+      lines.push(`${t.inquiry.summaryFields.notes}: ${notes.trim()}`);
+    }
+
+    return lines.join('\n');
+  };
+
+  const handleSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    if (!name.trim() || !contactValue.trim()) {
+      setError(t.inquiry.errorRequired);
+      return;
+    }
+    setError('');
+    setSubmitted(true);
+  };
+
+  const handleCopy = async () => {
+    const summary = buildSummaryText();
+    try {
+      await navigator.clipboard.writeText(summary);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2400);
+    } catch {
+      const textarea = document.createElement('textarea');
+      textarea.value = summary;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2400);
+    }
+  };
+
+  const closedTransform = dir === 'rtl' ? '-translate-x-full' : 'translate-x-full';
+
+  return (
+    <div
+      className={`fixed inset-0 z-50 ${
+        open ? 'pointer-events-auto' : 'pointer-events-none'
+      }`}
+      aria-hidden={!open}
+    >
+      <div
+        onClick={onClose}
+        className={`absolute inset-0 bg-obsidian/55 backdrop-blur-[2px] transition-opacity duration-300 ${
+          open ? 'opacity-100' : 'opacity-0'
+        }`}
+      />
+
+      <aside
+        role="dialog"
+        aria-modal="true"
+        aria-label={t.inquiry.heading}
+        className={`absolute inset-y-0 end-0 flex w-full max-w-[500px] flex-col bg-cream text-obsidian shadow-2xl transition-transform duration-500 ease-luxury ${
+          open ? 'translate-x-0' : closedTransform
+        }`}
+      >
+        <div className="flex items-start justify-between border-b border-hairline px-6 py-6 sm:px-8">
+          <div className="text-start">
+            <p className="text-xs font-medium text-ink-subtle">
+              {t.inquiry.eyebrow}
+            </p>
+            <h2 className="mt-1 font-display font-display-tuning text-2xl font-normal text-obsidian">
+              {t.inquiry.heading}
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={t.inquiry.closeLabel}
+            className="ms-4 inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center border border-hairline text-obsidian transition-colors hover:border-obsidian"
+          >
+            <X className="h-5 w-5" strokeWidth={1.5} />
+          </button>
+        </div>
+
+        <div className="flex-1 overflow-y-auto px-6 py-7 sm:px-8">
+          {submitted ? (
+            <div className="text-start">
+              <div className="inline-flex h-10 w-10 items-center justify-center border border-obsidian bg-obsidian text-cream">
+                <Check className="h-5 w-5" strokeWidth={1.5} />
+              </div>
+              <h3 className="mt-5 font-display font-display-tuning text-2xl font-normal text-obsidian">
+                {t.inquiry.summaryTitle}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                {t.inquiry.summaryBody}
+              </p>
+
+              <pre className="mt-6 whitespace-pre-wrap border border-hairline bg-sand/70 p-5 font-sans text-sm leading-7 text-obsidian">
+                {buildSummaryText()}
+              </pre>
+
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 bg-obsidian px-6 text-sm font-medium text-cream transition-colors hover:bg-obsidian/88"
+                >
+                  {copied ? (
+                    <Check className="h-4 w-4" strokeWidth={1.5} />
+                  ) : (
+                    <Copy className="h-4 w-4" strokeWidth={1.5} />
+                  )}
+                  <span>{copied ? t.inquiry.copiedLabel : t.inquiry.copyLabel}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSubmitted(false)}
+                  className="inline-flex min-h-[48px] items-center justify-center border border-hairline px-6 text-sm font-medium text-obsidian transition-colors hover:border-obsidian"
+                >
+                  {t.inquiry.resetLabel}
+                </button>
+              </div>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-6 text-start" noValidate>
+              <p className="text-sm leading-relaxed text-ink-muted">
+                {t.inquiry.intro}
+              </p>
+
+              {/* Audience */}
+              <div>
+                <label className="mb-2 block text-xs font-medium text-obsidian">
+                  {t.inquiry.audienceLabel}
+                </label>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                  {AUDIENCE_IDS.map((id) => {
+                    const active = audience === id;
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        onClick={() => setAudience(id)}
+                        aria-pressed={active}
+                        className={`min-h-[44px] border px-3 text-center text-xs font-medium transition-colors ${
+                          active
+                            ? 'border-obsidian bg-obsidian text-cream'
+                            : 'border-hairline bg-white/60 text-obsidian hover:border-obsidian/50'
+                        }`}
+                      >
+                        {t.concierge.audiences[id].tab}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Collection Focus */}
+              <div>
+                <label
+                  htmlFor="inquiry-collection"
+                  className="mb-2 block text-xs font-medium text-obsidian"
+                >
+                  {t.inquiry.collectionLabel}
+                </label>
+                <select
+                  id="inquiry-collection"
+                  value={collection}
+                  onChange={(event) =>
+                    setCollection(event.target.value as CollectionId | '')
+                  }
+                  className="min-h-[46px] w-full border border-hairline bg-white/70 px-3.5 text-sm text-obsidian focus:border-obsidian"
+                >
+                  <option value="">{t.inquiry.collectionNone}</option>
+                  {COLLECTION_IDS.map((id) => (
+                    <option key={id} value={id}>
+                      {t.collections.items[id].title}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Name */}
+              <div>
+                <label
+                  htmlFor="inquiry-name"
+                  className="mb-2 block text-xs font-medium text-obsidian"
+                >
+                  {t.inquiry.nameLabel}
+                </label>
+                <input
+                  id="inquiry-name"
+                  type="text"
+                  value={name}
+                  onChange={(event) => setName(event.target.value)}
+                  placeholder={t.inquiry.namePlaceholder}
+                  className="min-h-[46px] w-full border border-hairline bg-white/70 px-3.5 text-sm text-obsidian placeholder:text-ink-subtle/70 focus:border-obsidian"
+                />
+              </div>
+
+              {/* Preferred Channel */}
+              <div>
+                <span className="mb-2 block text-xs font-medium text-obsidian">
+                  {t.inquiry.channelLabel}
+                </span>
+                <div className="grid grid-cols-3 gap-2">
+                  {CONTACT_CHANNELS.map((item) => {
+                    const active = channel === item;
+                    return (
+                      <button
+                        key={item}
+                        type="button"
+                        onClick={() => setChannel(item)}
+                        aria-pressed={active}
+                        className={`min-h-[44px] border px-2 text-center text-xs font-medium transition-colors ${
+                          active
+                            ? 'border-obsidian bg-obsidian text-cream'
+                            : 'border-hairline bg-white/60 text-obsidian hover:border-obsidian/50'
+                        }`}
+                      >
+                        {t.inquiry.channels[item]}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Contact Value */}
+              <div>
+                <label
+                  htmlFor="inquiry-contact"
+                  className="mb-2 block text-xs font-medium text-obsidian"
+                >
+                  {t.inquiry.contactValueLabel}
+                </label>
+                <input
+                  id="inquiry-contact"
+                  type="text"
+                  value={contactValue}
+                  onChange={(event) => setContactValue(event.target.value)}
+                  placeholder={t.inquiry.contactValuePlaceholder}
+                  className="min-h-[46px] w-full border border-hairline bg-white/70 px-3.5 text-sm text-obsidian placeholder:text-ink-subtle/70 focus:border-obsidian"
+                />
+              </div>
+
+              {/* Notes */}
+              <div>
+                <label
+                  htmlFor="inquiry-notes"
+                  className="mb-2 block text-xs font-medium text-obsidian"
+                >
+                  {t.inquiry.notesLabel}
+                </label>
+                <textarea
+                  id="inquiry-notes"
+                  rows={4}
+                  value={notes}
+                  onChange={(event) => setNotes(event.target.value)}
+                  placeholder={t.inquiry.notesPlaceholder}
+                  className="w-full resize-y border border-hairline bg-white/70 p-3.5 text-sm text-obsidian placeholder:text-ink-subtle/70 focus:border-obsidian"
+                />
+              </div>
+
+              {error ? (
+                <p role="alert" className="text-xs font-medium text-[#7A271A]">
+                  {error}
+                </p>
+              ) : null}
+
+              <button
+                type="submit"
+                className="inline-flex min-h-[48px] w-full items-center justify-center bg-obsidian px-6 text-sm font-medium text-cream transition-colors hover:bg-obsidian/88"
+              >
+                {t.inquiry.submitLabel}
+              </button>
+            </form>
+          )}
+        </div>
+      </aside>
+    </div>
+  );
+}

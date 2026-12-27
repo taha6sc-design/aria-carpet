@@ -1,0 +1,64 @@
+import { useState } from 'react';
+import { Footer } from './components/layout/Footer';
+import { Header } from './components/layout/Header';
+import { MobileDrawer } from './components/layout/MobileDrawer';
+import { CollectionsSection } from './components/sections/CollectionsSection';
+import { ConciergeSection } from './components/sections/ConciergeSection';
+import { CraftsmanshipSection } from './components/sections/CraftsmanshipSection';
+import { HeroSection } from './components/sections/HeroSection';
+import { InquiryDrawer } from './components/sections/InquiryDrawer';
+import { PhilosophyStrip } from './components/sections/PhilosophyStrip';
+import type { CollectionId, InquiryAudience } from './types/locale';
+
+export default function App() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [inquiryOpen, setInquiryOpen] = useState(false);
+  const [selectedAudience, setSelectedAudience] =
+    useState<InquiryAudience>('private');
+  const [selectedCollection, setSelectedCollection] = useState<CollectionId | ''>(
+    ''
+  );
+
+  const openInquiry = (
+    audience: InquiryAudience = 'private',
+    collection: CollectionId | '' = ''
+  ) => {
+    setSelectedAudience(audience);
+    setSelectedCollection(collection);
+    setInquiryOpen(true);
+  };
+
+  const handleSelectCollection = (collectionId: CollectionId) => {
+    const defaultAudience: InquiryAudience =
+      collectionId === 'bespoke' ? 'architect' : 'private';
+    openInquiry(defaultAudience, collectionId);
+  };
+
+  return (
+    <div className="min-h-screen bg-cream text-obsidian">
+      <Header onOpenMobileMenu={() => setMobileMenuOpen(true)} />
+
+      <main>
+        <HeroSection onOpenInquiry={() => openInquiry('private', '')} />
+        <PhilosophyStrip />
+        <CollectionsSection onSelectCollection={handleSelectCollection} />
+        <CraftsmanshipSection />
+        <ConciergeSection onOpenInquiry={(audience) => openInquiry(audience, '')} />
+      </main>
+
+      <Footer />
+
+      <MobileDrawer
+        open={mobileMenuOpen}
+        onClose={() => setMobileMenuOpen(false)}
+      />
+
+      <InquiryDrawer
+        open={inquiryOpen}
+        initialAudience={selectedAudience}
+        initialCollection={selectedCollection}
+        onClose={() => setInquiryOpen(false)}
+      />
+    </div>
+  );
+}
